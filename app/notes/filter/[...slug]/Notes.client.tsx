@@ -13,15 +13,20 @@ import { useDebouncedCallback } from "use-debounce";
 import { Toaster } from "react-hot-toast";
 import { useState } from "react";
 import { fetchNotes } from "@/lib/api";
+import { NoteTag } from "@/types/note";
 
-const NotesClient = () => {
+interface NotesClientProps {
+  tag?: NoteTag;
+}
+
+function NotesClient({ tag }: NotesClientProps) {
   const [search, setSearch] = useState<string>("");
   const [page, setPage] = useState<number>(1);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const { data } = useQuery({
-    queryKey: ["notes", search, page],
-    queryFn: () => fetchNotes(search, page),
+    queryKey: ["notes", search, page, tag],
+    queryFn: () => fetchNotes(search, page, 12, tag),
     placeholderData: keepPreviousData,
   });
 
@@ -54,6 +59,6 @@ const NotesClient = () => {
       )}
     </div>
   );
-};
+}
 
 export default NotesClient;

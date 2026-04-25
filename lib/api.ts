@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { Note } from "@/types/note";
+import type { Note, NoteTag } from "@/types/note";
 
 interface FetchNotesResponse {
   notes: Note[];
@@ -9,7 +9,7 @@ interface FetchNotesResponse {
 interface CreateNote {
   title: string;
   content: string;
-  tag: string;
+  tag: NoteTag;
 }
 
 const noteToken = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
@@ -18,13 +18,15 @@ axios.defaults.baseURL = "https://notehub-public.goit.study/api";
 export const fetchNotes = async (
   search: string,
   page: number,
-  perPage = 12,
+  perPage: number,
+  tag?: NoteTag,
 ): Promise<FetchNotesResponse> => {
   const response = await axios.get<FetchNotesResponse>(`/notes`, {
     params: {
       search,
       page,
       perPage,
+      tag,
     },
     headers: {
       Authorization: `Bearer ${noteToken}`,
